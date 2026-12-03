@@ -99,5 +99,42 @@ def init_schema(conn: sqlite3.Connection) -> None:
           scrub TEXT NOT NULL,
           wear_limit INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS export_policy (
+          id INTEGER PRIMARY KEY CHECK (id = 1),
+          mode TEXT NOT NULL,
+          tag TEXT NOT NULL DEFAULT '迁迹短窗导出',
+          locked INTEGER NOT NULL DEFAULT 1,
+          updated_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS export_records (
+          id INTEGER PRIMARY KEY,
+          code TEXT NOT NULL UNIQUE,
+          bag TEXT NOT NULL DEFAULT '',
+          media_id INTEGER NOT NULL,
+          mode TEXT NOT NULL,
+          window_kind TEXT NOT NULL DEFAULT '',
+          window_start TEXT,
+          window_end TEXT,
+          window_rubbing TEXT NOT NULL DEFAULT '',
+          lib_count INTEGER NOT NULL DEFAULT 0,
+          visible_count INTEGER NOT NULL DEFAULT 0,
+          key_trail_id INTEGER,
+          key_lba INTEGER,
+          key_at TEXT,
+          key_rubbing TEXT NOT NULL DEFAULT '',
+          key_in_window INTEGER NOT NULL DEFAULT 0,
+          key_outside INTEGER NOT NULL DEFAULT 0,
+          full_key_visible INTEGER NOT NULL DEFAULT 0,
+          map_lba INTEGER,
+          map_phys INTEGER,
+          map_from_phys INTEGER,
+          verdict_code TEXT NOT NULL,
+          verdict TEXT NOT NULL,
+          cells_json TEXT NOT NULL DEFAULT '{}',
+          paper_last_cell TEXT NOT NULL DEFAULT '',
+          detail_json TEXT NOT NULL DEFAULT '{}',
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
         """
     )

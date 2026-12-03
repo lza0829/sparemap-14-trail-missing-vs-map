@@ -1,0 +1,44 @@
+........F.                                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_card_q14_full_chain ___________________________
+
+client = <starlette.testclient.TestClient object at 0x7b254ea55ed0>
+db_path = PosixPath('/tmp/sparemap-duichang-tic4ezrl/pytest.db')
+
+    def test_card_q14_full_chain(client, db_path):
+        # ── 0. 听法锁定为「全量必见」，且导出控件/路由契约齐备 ──────────────
+        pol = _j(call(client, "GET", "导出/听法"))
+        assert pol["mode"] == MODE_FULL
+        assert pol["tag"] == "迁迹短窗导出"
+        schema = client.get("/openapi.json").json()["paths"]
+        for route in ("/api/导出/窗口", "/api/导出/盘点", "/api/导出/记录/{code}", "/api/导出/听法"):
+            assert route in schema, f"缺少导出路由 {route}"
+    
+        # ── 1. 副卡（media_id=2）旁造一行迁迹，供「副卡不被主卡导出改写」 ────
+        assert _j(call(client, "POST", "介质/切换", {"media_id": 2}))["id"] == 2
+        assert _j(call(client, "POST", "坏块/标记", {"phys_no": 3}))["phys_no"] == 3
+        side_write = _j(call(client, "POST", "读写/写入", {"lba": 3, "payload": "副卡关键字节"}))
+        assert side_write["phys_no"] == 8 and side_write["align"] == "对齐"
+        side_before = _j(call(client, "GET", "迁迹", params={"media_id": 2}))
+        assert any(t["kind"] == "迁写" and t["lba"] == 3 and t["to_phys"] == 8 for t in side_before)
+        side_snapshot = [
+            {k: t[k] for k in ("id", "kind", "lba", "from_phys", "to_phys", "detail", "at")}
+            for t in side_before
+        ]
+        side_db_before = db_rows(db_path, "SELECT id,kind,lba,from_phys,to_phys,detail,at FROM trail_events WHERE media_id=2 ORDER BY id")
+>       assert side_db_before == side_snapshot
+E       AssertionError: assert [{'id': 2, 'k...hys': 3, ...}] == [{'id': 3, 'k...hys': 3, ...}]
+E         
+E         At index 0 diff: {'id': 2, 'kind': '标坏', 'lba': None, 'from_phys': 3, 'to_phys': None, 'detail': '软错0', 'at': '2026-12-03T01:03:01Z'} != {'id': 3, 'kind': '迁写', 'lba': 3, 'from_phys': 3, 'to_phys': 8, 'detail': '副卡关键字节', 'at': '2026-12-03T01:03:02Z'}
+E         Use -v to get more diff
+
+tests/test_card_q14_duichang.py:76: AssertionError
+=============================== warnings summary ===============================
+tests/test_card_q14_duichang.py::test_card_q14_full_chain
+  /workspace/.venv/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_card_q14_duichang.py::test_card_q14_full_chain - AssertionE...
+1 failed, 9 passed, 1 warning in 12.38s

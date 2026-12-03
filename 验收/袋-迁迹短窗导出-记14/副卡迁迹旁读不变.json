@@ -1,0 +1,65 @@
+{
+  "前快照": [
+    {
+      "id": 2,
+      "kind": "标坏",
+      "lba": null,
+      "from_phys": 3,
+      "to_phys": null,
+      "detail": "软错0",
+      "at": "2026-12-03T01:09:27Z"
+    },
+    {
+      "id": 3,
+      "kind": "迁写",
+      "lba": 3,
+      "from_phys": 3,
+      "to_phys": 8,
+      "detail": "副卡关键字节",
+      "at": "2026-12-03T01:09:27Z"
+    }
+  ],
+  "后快照": [
+    {
+      "id": 2,
+      "kind": "标坏",
+      "lba": null,
+      "from_phys": 3,
+      "to_phys": null,
+      "detail": "软错0",
+      "at": "2026-12-03T01:09:27Z"
+    },
+    {
+      "id": 3,
+      "kind": "迁写",
+      "lba": 3,
+      "from_phys": 3,
+      "to_phys": 8,
+      "detail": "副卡关键字节",
+      "at": "2026-12-03T01:09:27Z"
+    }
+  ],
+  "接口后读归一": [
+    {
+      "id": 2,
+      "kind": "标坏",
+      "lba": null,
+      "from_phys": 3,
+      "to_phys": null,
+      "detail": "软错0",
+      "at": "2026-12-03T01:09:27Z"
+    },
+    {
+      "id": 3,
+      "kind": "迁写",
+      "lba": 3,
+      "from_phys": 3,
+      "to_phys": 8,
+      "detail": "副卡关键字节",
+      "at": "2026-12-03T01:09:27Z"
+    }
+  ],
+  "sha256前": "2b88e07c39093a6c",
+  "sha256后": "2b88e07c39093a6c",
+  "旁读不变": true
+}

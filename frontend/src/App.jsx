@@ -10,6 +10,7 @@ import Inflight from "./pages/Inflight";
 import Wear from "./pages/Wear";
 import Erase from "./pages/Erase";
 import Trail from "./pages/Trail";
+import Export from "./pages/Export";
 import Verify from "./pages/Verify";
 import Rules from "./pages/Rules";
 
@@ -24,6 +25,7 @@ const links = [
   ["/wear", "磨损"],
   ["/erase", "擦除"],
   ["/trail", "迁迹"],
+  ["/export", "迁迹导出"],
   ["/verify", "核读"],
   ["/rules", "块规"],
 ];
@@ -51,6 +53,7 @@ export default function App() {
             <Route path="/wear" element={<Wear />} />
             <Route path="/erase" element={<Erase />} />
             <Route path="/trail" element={<Trail />} />
+            <Route path="/export" element={<Export />} />
             <Route path="/verify" element={<Verify />} />
             <Route path="/rules" element={<Rules />} />
           </Routes>

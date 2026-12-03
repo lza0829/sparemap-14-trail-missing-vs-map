@@ -391,11 +391,17 @@ def run_erase(conn, job_id: int) -> dict:
     return row_dict(conn.execute("SELECT * FROM erase_jobs WHERE id=?", (job_id,)).fetchone())
 
 
-def list_trail(conn) -> list[dict]:
-    media = media_one(conn)
+def list_trail(conn, media_id: int | None = None) -> list[dict]:
+    if media_id is None:
+        mid = media_one(conn)["id"]
+    else:
+        target = conn.execute("SELECT * FROM media WHERE id=?", (media_id,)).fetchone()
+        if target is None:
+            raise HTTPException(404, "介质不在")
+        mid = media_id
     rows = conn.execute(
         "SELECT * FROM trail_events WHERE media_id=? ORDER BY id DESC LIMIT 80",
-        (media["id"],),
+        (mid,),
     ).fetchall()
     return [row_dict(r) for r in rows]
 

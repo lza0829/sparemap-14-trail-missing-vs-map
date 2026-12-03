@@ -81,3 +81,47 @@ button.ghost { background: transparent; color: var(--brass); border: 1px solid v
   padding: 14px 16px; max-width: 520px;
 }
 .tag { margin-left: 8px; padding: 2px 6px; border-radius: 6px; background: #2a3344; }
+.tag-good { background: #1f3d2c; color: var(--good); border: 1px solid var(--good); }
+.tag-bad { background: #3d1f18; color: #ffb4a2; border: 1px solid var(--bad); }
+
+/* ── 迁迹短窗导出 · 同屏验收 ── */
+.export-page h2 .tag { font-size: 12px; font-family: "IBM Plex Mono", monospace; font-weight: 400; }
+.audit-note {
+  background: #2a2418; border: 1px solid var(--brass); color: #f0d7bf;
+  border-radius: 8px; padding: 8px 12px; font-family: "IBM Plex Mono", monospace; font-size: 13px;
+}
+.audit-controls { align-items: flex-end; }
+.win-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--brass); }
+.win-field input { min-width: 200px; }
+.audit-h { margin: 18px 0 10px; font-size: 17px; color: var(--brass); }
+.audit-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px;
+}
+.audit-cell {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 118px;
+}
+.audit-cell b { font-family: Syne, sans-serif; font-size: 14px; color: var(--brass); }
+.audit-num { font-size: 30px; font-weight: 800; font-family: "IBM Plex Mono", monospace; color: var(--ink); }
+.audit-verdict { font-size: 13px; line-height: 1.5; font-family: "IBM Plex Mono", monospace; }
+.audit-code { color: #9fb0c8; font-size: 11px; word-break: break-all; }
+.audit-cell.tone-good { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.audit-cell.tone-good .audit-num { color: var(--good); }
+.audit-cell.tone-bad { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.audit-cell.tone-bad .audit-num { color: #ffb4a2; }
+.audit-cell.tone-idle .audit-num { color: #9fb0c8; }
+.audit-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.audit-panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 14px;
+}
+.audit-panel h3 { margin: 0 0 10px; font-size: 16px; color: var(--brass); }
+.audit-table th { width: 130px; }
+.rubbing { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #c9d4e6; word-break: break-all; }
+.paper-last { color: var(--brass); }
+.proj-bad { color: #ffb4a2; }
+.proj-good { color: var(--good); }
+@media (max-width: 1100px) {
+  .audit-grid { grid-template-columns: repeat(2, 1fr); }
+  .audit-two { grid-template-columns: 1fr; }
+}

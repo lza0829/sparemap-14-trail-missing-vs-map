@@ -1,0 +1,26 @@
+{
+  "读出": {
+    "media_id": 1,
+    "lba": 10,
+    "phys_no": 13,
+    "generation": 2,
+    "align": "对齐",
+    "kind": "在用",
+    "payload": "本题关键行-逻10",
+    "wear": 1,
+    "soft_hits": 0
+  },
+  "读回": {
+    "media_id": 1,
+    "lba": 10,
+    "phys_no": 13,
+    "generation": 2,
+    "align": "对齐",
+    "kind": "在用",
+    "payload": "本题关键行-逻10",
+    "wear": 1,
+    "soft_hits": 0,
+    "verify": "通过"
+  },
+  "时间": "2026-12-03T01:09:28Z"
+}

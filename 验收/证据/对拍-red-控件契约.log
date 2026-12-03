@@ -1,0 +1,4 @@
+RED   test_export_controls_have_stable_anchors -> FileNotFoundError [Errno 2] No such file or directory: '/workspace/frontend/src/pages/Export.jsx'
+RED   test_export_page_file_exists -> AssertionError 缺少导出页 frontend/src/pages/Export.jsx（导出/扩窗控件缺失，对拍应先红）
+RED   test_route_and_nav_registered -> AssertionError 
+== 控件契约对拍红基线：3 个用例为红（导出页/控件尚未实现，符合「缺导出或扩窗控件对拍先红」） ==

@@ -7,6 +7,6 @@ router = APIRouter()
 
 
 @router.get("/迁迹")
-def trail():
+def trail(media_id: int | None = None):
     with db() as conn:
-        return list_trail(conn)
+        return list_trail(conn, media_id)

@@ -1,0 +1,135 @@
+FFFFF                                                                    [100%]
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_verdict_doctrine.py ________________
+ImportError while importing test module '/workspace/tests/test_verdict_doctrine.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_verdict_doctrine.py:12: in <module>
+    from app.services.export_audit import (
+E   ModuleNotFoundError: No module named 'app.services.export_audit'
+=================================== FAILURES ===================================
+___________________________ test_card_q14_full_chain ___________________________
+
+client = <starlette.testclient.TestClient object at 0x7f153b904810>
+db_path = PosixPath('/tmp/sparemap-duichang-ryey7c7r/pytest.db')
+
+    def test_card_q14_full_chain(client, db_path):
+        # ── 0. 听法锁定为「全量必见」，且导出控件/路由契约齐备 ──────────────
+>       pol = _j(call(client, "GET", "导出/听法"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_card_q14_duichang.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+res = <Response [404 Not Found]>
+
+    def _j(res):
+>       assert res.status_code == 200, f"{res.request.method} {res.url} -> {res.status_code}: {res.text}"
+E       AssertionError: GET http://testserver/api/%E5%AF%BC%E5%87%BA/%E5%90%AC%E6%B3%95 -> 404: {"detail":"Not Found"}
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/test_card_q14_duichang.py:51: AssertionError
+________________ test_export_record14_survives_process_restart _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-node/pytest-0/test_export_record14_survives_0')
+
+    def test_export_record14_survives_process_restart(tmp_path):
+        db = tmp_path / "restart.db"
+        log1 = tmp_path / "uvicorn1.log"
+        log2 = tmp_path / "uvicorn2.log"
+        proc, log_f = _spawn(db, log1)
+        log_f.close()
+        try:
+>           _wait_health(PORT, log1)
+
+tests/test_process_restart.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+port = 12741
+log = PosixPath('/tmp/pytest-of-node/pytest-0/test_export_record14_survives_0/uvicorn1.log')
+timeout_s = 45
+
+    def _wait_health(port: int, log: Path, timeout_s: int = 45):
+        deadline = time.time() + timeout_s
+        last = ""
+        while time.time() < deadline:
+            try:
+                status, body = _http("GET", f"http://127.0.0.1:{port}/api/健康", timeout=3)
+                if status == 200 and body.get("状态") == "正常":
+                    return
+            except Exception as e:  # noqa: BLE001
+                last = repr(e)
+            time.sleep(0.5)
+>       raise AssertionError(f"uvicorn 未就绪: {last}\n{log.read_text(errors='replace')[-3000:]}")
+E       AssertionError: uvicorn 未就绪: UnicodeEncodeError('ascii', 'GET /api/健康 HTTP/1.1', 9, 11, 'ordinal not in range(128)')
+E       INFO:     Started server process [505]
+E       INFO:     Waiting for application startup.
+E       INFO:     Application startup complete.
+E       INFO:     Uvicorn running on http://127.0.0.1:12741 (Press CTRL+C to quit)
+
+tests/test_process_restart.py:47: AssertionError
+_________________________ test_export_page_file_exists _________________________
+
+    def test_export_page_file_exists():
+>       assert PAGE.exists(), "缺少导出页 frontend/src/pages/Export.jsx（导出/扩窗控件缺失，对拍应先红）"
+E       AssertionError: 缺少导出页 frontend/src/pages/Export.jsx（导出/扩窗控件缺失，对拍应先红）
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/workspace/frontend/src/pages/Export.jsx').exists
+
+tests/test_ui_contract.py:17: AssertionError
+___________________ test_export_controls_have_stable_anchors ___________________
+
+    def test_export_controls_have_stable_anchors():
+>       page = PAGE.read_text(encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ui_contract.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.11/pathlib.py:1059: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/workspace/frontend/src/pages/Export.jsx'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/workspace/frontend/src/pages/Export.jsx'
+
+/usr/lib/python3.11/pathlib.py:1045: FileNotFoundError
+________________________ test_route_and_nav_registered _________________________
+
+    def test_route_and_nav_registered():
+        app = APP.read_text(encoding="utf-8")
+>       assert 'import Export from "./pages/Export"' in app
+E       assert 'import Export from "./pages/Export"' in 'import React from "react";\nimport { NavLink, Route, Routes } from "react-router-dom";\nimport Face from "./pages/Fac...)}>\n              {label}\n            </NavLink>\n          ))}\n        </nav>\n      </div>\n    </div>\n  );\n}\n'
+
+tests/test_ui_contract.py:49: AssertionError
+=============================== warnings summary ===============================
+tests/test_card_q14_duichang.py::test_card_q14_full_chain
+  /workspace/.venv/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_verdict_doctrine.py
+FAILED tests/test_card_q14_duichang.py::test_card_q14_full_chain - AssertionE...
+FAILED tests/test_process_restart.py::test_export_record14_survives_process_restart
+FAILED tests/test_ui_contract.py::test_export_page_file_exists - AssertionErr...
+FAILED tests/test_ui_contract.py::test_export_controls_have_stable_anchors - ...
+FAILED tests/test_ui_contract.py::test_route_and_nav_registered - assert 'imp...
+5 failed, 1 warning, 1 error in 52.33s
